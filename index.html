@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>商品画像の工房（見本）｜メモ1枚から、売り場に貼る6枚と説明文</title>
+<meta name="description" content="商品のメモを1枚書くと、出品ページに貼る6枚の板（表紙・大きさ・状態・付属品・くらべる・発送）と、メルカリ用とAmazon用の説明文が出てきます。ブラウザだけで動く見本です。">
+<link rel="stylesheet" href="board.css">
+<style>
+  body{background:#f3efe4;color:#1b2029;}
+  .wrap{max-width:1180px;margin:0 auto;padding:28px 18px 70px;}
+  h1{font-size:30px;line-height:1.35;letter-spacing:-.5px;margin-bottom:12px;}
+  h2{font-size:22px;margin:40px 0 14px;letter-spacing:-.3px;}
+  p{line-height:1.8;margin-bottom:12px;font-size:16px;}
+  .lead{background:#fffdf7;border:2px solid #e4ded0;border-radius:16px;padding:20px 22px;margin-bottom:8px;}
+  .note2{font-size:14px;color:#6c737f;line-height:1.75;}
+  .grid{display:grid;grid-template-columns:minmax(300px,1fr) 470px;gap:26px;align-items:start;}
+  @media(max-width:900px){.grid{grid-template-columns:1fr;}}
+  textarea{width:100%;height:330px;font:14px/1.75 "SFMono-Regular",Menlo,monospace;
+    padding:16px;border:2px solid #e4ded0;border-radius:14px;background:#fffdf7;resize:vertical;}
+  select,button{font:inherit;}
+  .bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px;align-items:center;}
+  .bar select{padding:9px 12px;border-radius:10px;border:2px solid #e4ded0;background:#fffdf7;max-width:100%;}
+  .tabs{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:14px;}
+  .tabs button{padding:9px 14px;border-radius:999px;border:2px solid #e4ded0;background:#fffdf7;
+    cursor:pointer;font-size:14px;font-weight:700;color:#6c737f;}
+  .tabs button.on{background:#1b2029;border-color:#1b2029;color:#fff;}
+  .frame{width:440px;height:440px;border-radius:16px;overflow:hidden;border:2px solid #e4ded0;
+    background:#fffdf7;position:relative;max-width:100%;}
+  .frame #stage{transform:scale(.4074);transform-origin:0 0;position:absolute;top:0;left:0;}
+  @media(max-width:520px){.frame{width:320px;height:320px}.frame #stage{transform:scale(.2963)}}
+  .outbox{background:#fffdf7;border:2px solid #e4ded0;border-radius:14px;padding:16px;margin-top:14px;}
+  .outbox h3{font-size:15px;margin-bottom:8px;color:#2f6b64;}
+  .outbox pre{white-space:pre-wrap;font:13px/1.8 inherit;color:#1b2029;max-height:260px;overflow:auto;}
+  .copy{margin-top:10px;padding:8px 14px;border-radius:10px;border:2px solid #1b2029;
+    background:#1b2029;color:#fff;font-weight:700;cursor:pointer;font-size:14px;}
+  table{border-collapse:collapse;width:100%;background:#fffdf7;border-radius:12px;overflow:hidden;font-size:15px;}
+  th,td{border:1px solid #e4ded0;padding:10px 12px;text-align:left;}
+  th{background:#f6f1e4;font-weight:700;width:46%;}
+  .shots{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:12px;}
+  .shots img{width:100%;border-radius:10px;border:2px solid #e4ded0;display:block;background:#fff;}
+  .shots figcaption{font-size:13px;color:#6c737f;margin-top:5px;}
+  .warn{background:#fff6f1;border:2px solid #f0c6b4;border-radius:14px;padding:18px 20px;}
+  footer{margin-top:50px;font-size:13px;color:#6c737f;line-height:1.8;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>商品画像の工房（見本）<br>メモ1枚から、売り場に貼る6枚と説明文</h1>
+
+  <div class="lead">
+    <p>中古品を出すときに毎回書いている「大きさ」「状態」「付属品」「送り方」を、<strong>メモに1回書くだけ</strong>で、
+    出品ページにそのまま貼れる6枚の板と、メルカリ用とAmazon用の説明文にします。</p>
+    <p class="note2">下のメモを書き換えると、右の絵がその場で変わります。<strong>入力したものはどこにも送っていません。</strong>
+    すべてブラウザの中だけで動きます。見本に出てくる店名・商品・数字は、すべて架空です。<br>
+    1枚目の写真は<strong>あなたが撮った写真</strong>を置く場所です。この工房は写真そのものを作りません。</p>
+  </div>
+
+  <div class="bar">
+    <select id="pick"></select>
+    <span class="note2" id="count"></span>
+  </div>
+
+  <div class="grid">
+    <div>
+      <textarea id="memo" spellcheck="false"></textarea>
+      <div class="outbox">
+        <h3>メルカリ用の説明文</h3>
+        <pre id="tx-mercari"></pre>
+        <button class="copy" data-t="mercari">この説明文をコピー</button>
+      </div>
+      <div class="outbox">
+        <h3>Amazon用の説明文（箇条書き）</h3>
+        <pre id="tx-amazon"></pre>
+        <button class="copy" data-t="amazon">この説明文をコピー</button>
+      </div>
+    </div>
+    <div>
+      <div class="tabs" id="tabs"></div>
+      <div class="frame"><div id="stage"></div></div>
+      <p class="note2" id="fitnote" style="margin-top:10px"></p>
+    </div>
+  </div>
+
+  <h2>実際に書き出した板（この工房が出したPNGそのもの）</h2>
+  <p class="note2">下の画像は、上の見本メモを読ませて書き出した実物です。縮小して並べています。</p>
+  <div class="shots" id="shots"></div>
+
+  <h2>測った数字</h2>
+  <table id="numbers"></table>
+  <p class="note2" id="numnote"></p>
+
+  <h2 style="margin-bottom:10px">できないこと</h2>
+  <div class="warn">
+    <p style="margin:0">この工房は<strong>写真を作りません</strong>。商品の写真はあなたが撮ったものを使ってください。
+    中古品の売り場に、実物と違う画像を置くのは規約の面でも避けるべきです。<br>
+    また、この板を使うと売れるようになる、という確認は取っていません。測ったのは
+    「何枚の板が、何秒で、どれだけ正しく出るか」までです。</p>
+  </div>
+
+  <footer>
+    見本の店名・商品名・傷の内容・価格はすべて架空です。<br>
+    動かした環境は macOS 15 / Node.js v24 / Chromium（Playwright同梱）です。Windows では確認していません。<br>
+    メルカリ・Amazon の名称は、出品先を示すために使っています。両社とは関係がありません。
+  </footer>
+</div>
+
+<script src="memo.js"></script>
+<script src="board.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

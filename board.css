@@ -1,0 +1,89 @@
+  :root{
+    --paper:#fffdf7; --ink:#1b2029; --sub:#6c737f; --line:#e4ded0;
+    --accent:#e2603a; --accent2:#2f6b64; --soft:#f6f1e4; --ok:#2f6b64; --ng:#b2563c;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html,body{background:#fff;}
+  body{font-family:"Hiragino Sans","Noto Sans JP","Yu Gothic",sans-serif;
+       -webkit-font-smoothing:antialiased; font-feature-settings:"palt" 1;}
+  #stage{position:relative;overflow:hidden;background:var(--paper);}
+  .pad{position:absolute;inset:0;padding:62px 64px;display:flex;flex-direction:column;}
+
+  /* 共通の頭 */
+  .kicker{display:flex;align-items:center;gap:14px;margin-bottom:26px;}
+  .kicker .no{background:var(--ink);color:#fff;font-weight:800;font-size:28px;
+       width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;letter-spacing:-1px;}
+  .kicker .ttl{font-size:38px;font-weight:800;color:var(--ink);letter-spacing:-.5px;}
+  .kicker .ttl small{display:block;font-size:20px;font-weight:600;color:var(--sub);letter-spacing:0;margin-top:4px;}
+  .rule{height:5px;background:var(--accent);width:120px;border-radius:3px;margin-bottom:30px;flex:none;}
+
+  .foot{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:20px;padding-top:24px;border-top:2px solid var(--line);}
+  .foot .shop{font-size:22px;font-weight:700;color:var(--ink);}
+  .foot .shop span{display:block;font-size:19px;font-weight:500;color:var(--sub);margin-top:3px;}
+  .foot .seq{font-size:19px;font-weight:700;color:var(--sub);white-space:nowrap;}
+
+  /* 1 表紙 */
+  .cover{position:absolute;inset:0;display:flex;flex-direction:column;}
+  .cover .photo{flex:1;position:relative;background:
+      repeating-conic-gradient(#ece7da 0% 25%, #f6f2e7 0% 50%) 0 0/54px 54px;
+      display:flex;align-items:center;justify-content:center;}
+  .cover .photo .hint{text-align:center;color:#a79e8b;}
+  .cover .photo .hint b{display:block;font-size:40px;font-weight:800;color:#8d8471;letter-spacing:-.5px;}
+  .cover .photo .hint i{font-style:normal;font-size:24px;}
+  .cover .photo img{width:100%;height:100%;object-fit:cover;}
+  .cover .band{background:var(--ink);color:#fff;padding:36px 46px 40px;}
+  .cover .band .name{font-size:58px;font-weight:800;line-height:1.18;letter-spacing:-1.5px;}
+  .cover .band .row{display:flex;align-items:center;gap:14px;margin-top:20px;flex-wrap:wrap;}
+  .cover .tag{font-size:25px;font-weight:800;padding:9px 20px;border-radius:999px;background:var(--accent);color:#fff;}
+  .cover .tag.alt{background:#fff;color:var(--ink);}
+  .cover .price{margin-left:auto;font-size:46px;font-weight:800;letter-spacing:-1px;}
+  .cover .price small{font-size:24px;font-weight:700;}
+  .cover .corner{position:absolute;top:0;right:0;background:var(--accent);color:#fff;
+      font-size:26px;font-weight:800;padding:16px 26px;border-bottom-left-radius:20px;}
+
+  /* 2 サイズ */
+  .sizes{display:flex;flex-direction:column;gap:20px;flex:1;justify-content:center;}
+  .srow{display:flex;align-items:center;gap:22px;background:#fff;border:3px solid var(--line);border-radius:20px;padding:24px 28px;}
+  .srow .lb{font-size:30px;font-weight:700;color:var(--sub);width:150px;flex:none;}
+  .srow .vl{font-size:56px;font-weight:800;color:var(--ink);letter-spacing:-1.5px;line-height:1;}
+  .srow .vl small{font-size:28px;font-weight:700;color:var(--sub);margin-left:6px;letter-spacing:0;}
+  .srow .bar{margin-left:auto;height:20px;border-radius:10px;background:var(--accent);min-width:24px;}
+  .note{margin-top:20px;font-size:23px;line-height:1.55;color:var(--sub);}
+
+  /* 3 状態 */
+  .state{display:flex;flex-direction:column;flex:1;justify-content:center;}
+  .state .lead{font-size:40px;font-weight:800;color:var(--ink);line-height:1.3;margin-bottom:26px;}
+  .state ul{list-style:none;display:flex;flex-direction:column;gap:17px;}
+  .state li{display:flex;gap:18px;font-size:29px;line-height:1.45;color:var(--ink);
+      background:#fff;border:3px solid var(--line);border-radius:18px;padding:21px 25px;}
+  .state li .mk{flex:none;width:40px;height:40px;border-radius:12px;background:var(--soft);
+      color:var(--accent2);font-size:24px;font-weight:800;display:flex;align-items:center;justify-content:center;}
+
+  /* 4 付属品 */
+  .items{display:flex;flex-direction:column;gap:16px;flex:1;justify-content:center;}
+  .item{display:flex;align-items:center;gap:20px;font-size:32px;font-weight:700;color:var(--ink);
+      background:#fff;border:3px solid var(--line);border-radius:18px;padding:22px 26px;}
+  .item .mk{flex:none;width:52px;height:52px;border-radius:14px;display:flex;align-items:center;
+      justify-content:center;font-size:30px;font-weight:800;color:#fff;background:var(--ok);}
+  .item.no{color:var(--sub);}
+  .item.no .mk{background:#c9c2b2;}
+
+  /* 5 大きさくらべ */
+  .cmp{display:flex;flex-direction:column;gap:26px;flex:1;justify-content:center;}
+  .cbar{background:#fff;border:3px solid var(--line);border-radius:20px;padding:24px 28px;}
+  .cbar .t{font-size:28px;font-weight:700;color:var(--ink);margin-bottom:14px;display:flex;justify-content:space-between;}
+  .cbar .t em{font-style:normal;color:var(--sub);font-weight:700;}
+  .cbar .track{height:34px;background:var(--soft);border-radius:17px;overflow:hidden;}
+  .cbar .fill{height:100%;border-radius:17px;background:var(--accent);}
+  .cbar.ref .fill{background:#9aa2ad;}
+  .cmp .say{font-size:30px;font-weight:700;color:var(--ink);line-height:1.5;
+      background:var(--soft);border-radius:18px;padding:24px 28px;}
+
+  /* 6 発送・注意 */
+  .ship{display:flex;flex-direction:column;gap:20px;flex:1;justify-content:center;}
+  .box{background:#fff;border:3px solid var(--line);border-radius:20px;padding:24px 28px;}
+  .box .h{font-size:24px;font-weight:800;color:var(--accent2);margin-bottom:10px;}
+  .box .b{font-size:31px;font-weight:700;color:var(--ink);line-height:1.4;}
+  .box.warn{background:#fff6f1;border-color:#f0c6b4;}
+  .box.warn .h{color:var(--accent);}
+  .box .b.sm{font-size:26px;font-weight:600;line-height:1.5;}
